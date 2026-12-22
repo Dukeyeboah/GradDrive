@@ -5,16 +5,13 @@ import Intro from './grad-intro';
 import Link from 'next/link';
 import { cards, Fabric } from './marigold/card-art';
 import { ArrowUpRight } from 'lucide-react';
-import { useLandingAuth } from '@/contexts/LandingAuthContext';
-import { useAuth } from '@/contexts/AuthContext';
-import { HOUSE_OF_STOLE_SHOP_URL } from '@/lib/config/marketing-urls';
 
 const resources = [
   ['ebooks', 'E-Books', 'Practical guides for life after school.'],
   ['posters', 'Artworks', 'Find a print to celebrate your graduation.'],
-  ['discounts', 'Travel', 'Seven days of art and culture in Ghana. Meet artists, make a print and explore Accra and Cape Coast.'],
+  ['discounts', 'Travel', 'Seven days of art and culture in Ghana.'],
   ['cap-designs', 'Cap Designs', 'Make your graduation cap your own.'],
-  ['photographers', 'Photography', 'Find a photographer for graduation, portraits, parties and other events.'],
+  ['photographers', 'Photography', 'Graduation shoots, portraits and events.'],
   ['digital-resources', 'Digital Resources', 'Plan your budget, track applications and find funding.'],
 ] as const;
 
@@ -33,14 +30,13 @@ export function Illustration({index}: {index: number}) {
 }
 
 export function CategoryHeader({slug}: {slug: typeof resources[number][0]}) {
-  const index = resources.findIndex(item => item[0] === slug);
-  const [,title,description] = resources[index];
-  return <header className="gd-heading" style={{backgroundColor:"#f7e7ce"}}>
-    <div className="flex-1 p-5 sm:p-9">
-      <h1 className="text-2xl font-semibold leading-none tracking-[-.055em] sm:text-5xl">{title}</h1>
-      <p className="mt-3 max-w-md text-sm leading-snug sm:text-base">{description}</p>
+  const [,title,description] = resources.find(item => item[0] === slug)!;
+  return <header className="gd-heading">
+    <div>
+      <h1>{title}</h1>
+      <p>{description}</p>
     </div>
-    <Illustration index={index}/>
+    <div className="gd-vignette">{cards[slug]}</div>
   </header>;
 }
 
@@ -75,8 +71,6 @@ export function WelcomeScreen() {
     };
   }, []);
 
-  const { openSignup } = useLandingAuth();
-  const { user } = useAuth();
   return (
     <main ref={catalogue} className="marigold">
       <Intro />
@@ -88,10 +82,7 @@ export function WelcomeScreen() {
           </Link>
         ))}
       </div>
-      <a className="marigold-stoles"
-         href={user ? HOUSE_OF_STOLE_SHOP_URL : '/signup'} onClick={e=>{
-           if (!user) { e.preventDefault(); openSignup(); }
-         }}>
+      <a className="marigold-stoles" href="https://houseofstole.com/">
         <span className="flex items-center gap-2">Shop Stoles <ArrowUpRight size={20}/></span>
         <Fabric />
       </a>

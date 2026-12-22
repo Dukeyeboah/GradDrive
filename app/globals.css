@@ -211,8 +211,6 @@
 .gd-illustration {background-image:url('/images/grad-pastels.png');background-size:300% 200%}
 .gd-art span {color:#17253e;line-height:1.05;font-size:clamp(.78rem,1.85vw,1.3rem)}
 .gd-art svg {flex-shrink:0}
-.gd-heading {display:flex;align-items:center;overflow:hidden;border-radius:1.25rem;color:#17253e}
-.gd-heading .gd-illustration {width:36%;max-width:14rem;aspect-ratio:1;align-self:center;mask-image:linear-gradient(to right,transparent,#000 12%)}
 @media(max-width:410px){.gd-art span{font-size:3.35vw}.gd-art svg{width:14px}}
 .gd-admin [data-slot=card] {border-radius:1.35rem;box-shadow:none}
 .gd-admin h1 {letter-spacing:-.05em}
@@ -228,11 +226,11 @@
 .gd-mini:disabled {opacity:.55;cursor:default}
 
 /* Marigold catalogue */
-body:has(.marigold-nav), .marigold {
+body:has(.marigold-nav,.gd-collection), .marigold {
   background: #f8ebd8;
   color: #302319;
 }
-body:has(.marigold-nav)::after, body:not(:has(.marigold-nav)) .marigold::after {
+body:has(.marigold-nav,.gd-collection)::after, body:not(:has(.marigold-nav)) .marigold::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -301,4 +299,106 @@ body:not(:has(.marigold-nav)) .marigold::after {position:absolute}
   .marigold-card:nth-child(6) { animation-delay:-6s }
   .marigold-stoles { animation-delay:-2s }
   .marigold a:is(:hover,:focus-visible) { animation-play-state:paused }
+}
+
+/* Marigold collections */
+.min-h-screen:has(.gd-collection) {background:transparent}
+.gd-collection, .gd-back {
+  width:100%; max-width:1120px; margin-inline:auto;
+  padding-inline:clamp(16px,4vw,44px); color:#302319;
+}
+.gd-back {display:block; font-size:14px; color:#22534e; padding-top:8px}
+.gd-collection {
+  padding-block:12px 56px;
+  container-type:inline-size;
+  --border:#d9c5a8;
+  --primary:#22534e;
+  --muted-foreground:#6a5949;
+  --card:#fff4e2;
+  --card-foreground:#302319;
+}
+.gd-heading {
+  display:flex;align-items:center;justify-content:space-between;
+  padding-block:14px clamp(24px,4cqw,42px);
+  gap:10px;
+}
+.gd-heading h1,.gd-collection section:not(.gd-gallery) h1 {
+  font:normal clamp(30px,7.4cqw,76px)/1 Georgia,serif;letter-spacing:-.055em;
+}
+.gd-heading p {margin-top:12px;font-size:clamp(14px,2cqw,18px);line-height:1.4;max-width:30em}
+.gd-vignette {width:38%;max-width:310px;flex:none}
+.gd-vignette .study {position:relative;aspect-ratio:300/199}
+.gd-vignette .cap-turn {position:absolute}
+.gd-collection .gd-gallery {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(30px,5cqw,56px) clamp(14px,3.4cqw,36px);
+}
+@container (min-width:740px) {
+  .gd-collection .gd-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.gd-gallery > article {display:flex; flex-direction:column; gap:12px}
+.gd-gallery > article > * {margin:0}
+.gd-gallery .gd-options {margin-top:auto}
+.gd-collection .gd-cover,.gd-collection .gd-tool,.gd-collection form,.gd-collection [data-slot=card],.gd-preview {
+  background:linear-gradient(115deg,#fff3df,#f6e3c6);
+  border:1px solid #fffaf1;box-shadow:0 3px 6px #5733121c,0 1px 1px #5035191a;
+}
+.gd-gallery[data-section=posters] .gd-cover {padding:clamp(10px,2cqw,22px);border-radius:12px}
+.gd-gallery[data-section=posters] img {object-fit:contain;filter:drop-shadow(0 3px 4px #57331228)}
+.gd-gallery[data-section=cap-designs] .gd-cover {aspect-ratio:1}
+.gd-gallery[data-section=cap-designs] img {object-fit:contain}
+.gd-gallery h2 {font-size:clamp(16px,2.3cqw,21px);line-height:1.2;overflow-wrap:anywhere;font-weight:500}
+.gd-collection :is(.text-slate-500,.text-slate-600),.gd-preview p {color:#695543}
+:is(.gd-collection,.gd-preview) .gd-mini {border-color:#d5bc99;padding:.6rem .85rem}
+:is(.gd-collection,.gd-preview) .gd-mini:hover {background:#ffefd7}
+:is(.gd-collection,.gd-preview) .gd-options button:first-child,.gd-collection :is(.gd-action,form button[type=submit],[data-slot=card] a) {
+  background:#eda840;color:#302319;border-color:transparent;border-radius:99px
+}
+.gd-collection form button[data-slot=button] {background:#eda840;color:#302319}
+.gd-collection form input {background:#fff8ed;border-color:#d9c5a8}
+.gd-collection :is(form,section:not(.gd-gallery)) h2 {font:normal 30px/1.1 Georgia,serif;letter-spacing:-.04em}
+.gd-collection .gd-tool {padding:clamp(16px,3cqw,26px);gap:14px;font-size:clamp(15px,2cqw,19px);font-weight:500}
+.gd-tool+.gd-tool {margin-top:14px}
+.gd-tool span {flex:1}
+.gd-tool small {color:#695543;font-size:12px;margin-left:5px}
+.gd-tool svg {color:#22534e;flex:none}
+@container (max-width:510px) {
+  .gd-gallery .gd-options {gap:5px}
+  .gd-gallery .gd-options button.gd-mini {padding:9px;font-size:12px}
+  .gd-gallery .gd-options button svg {width:14px}
+  .gd-gallery .gd-options button:nth-child(2) svg {display:none}
+  .gd-gallery .gd-cover>span.absolute {top:6px;right:6px;padding:5px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gd-heading,.gd-collection :is(.gd-gallery>*,.gd-tool,form,article,.gd-action) {
+    animation:gd-rise .55s ease-out backwards;
+  }
+  .gd-collection :is(.gd-gallery>*,.gd-tool,article):nth-child(3n+2) {animation-delay:70ms}
+  .gd-collection :is(.gd-gallery>*,.gd-tool,article):nth-child(3n) {animation-delay:140ms}
+  .gd-vignette {animation:marigold-float 7s ease-in-out infinite}
+  .gd-collection :is(.gd-tool,.gd-cover,.gd-mini) {transition:translate .3s,box-shadow .3s}
+  @media (hover:hover) {
+    .gd-collection :is(.gd-tool,.gd-cover,.gd-mini):hover {translate:0 -3px;box-shadow:0 6px 14px #57331220}
+  }
+}
+
+.gd-placeholder {
+  display:grid;place-content:center;justify-items:center;gap:12px;
+  height:100%;text-align:center;font-size:13px;color:#29574f;
+  background:#e6e6cd;border-radius:6px;
+}
+.gd-gallery article:nth-child(3n+2) .gd-placeholder {background:#f5d5b3;color:#743e23}
+.gd-gallery article:nth-child(3n) .gd-placeholder {background:#efdea9;color:#634421}
+.gd-cover:has(.gd-placeholder) > span.absolute {display:none}
+@container (max-width:335px) {
+  .gd-heading h1 {font-size:26px}
+  .gd-gallery .gd-options button.gd-mini {flex:1 0 100%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .gd-collection .gd-gallery > * {
+      animation-timeline:view();
+      animation-range:entry 0% entry 35%;
+    }
+  }
 }

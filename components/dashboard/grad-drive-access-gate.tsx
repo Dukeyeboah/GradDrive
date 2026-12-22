@@ -25,7 +25,7 @@ export function GradDriveAccessGate({children}: {children: React.ReactNode}) {
     {user ? <UserDashboardShell>{children}</UserDashboardShell> : <>
       <PublicNav/>
       {home ? <WelcomeScreen/> : <>
-        <Link className="mx-auto block max-w-7xl px-5 pt-5 text-sm" href="/dashboard">← Explore</Link>
+        <Link className="gd-back" href="/dashboard">← Explore</Link>
         {publicCatalogue.has(path) ? children : <PrivatePage/>}
       </>}
     </>}

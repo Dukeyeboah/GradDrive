@@ -48,7 +48,7 @@ export default function TravelPage() {
     } finally {setBusy(false);}
   }
 
-  return <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-5">
+  return <div className="gd-collection">
     <CategoryHeader slug="discounts"/>
     <div className="grid gap-6 md:grid-cols-2">
       <section className="p-3 sm:p-6">

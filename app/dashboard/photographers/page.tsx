@@ -9,7 +9,7 @@ export default async function Photography({searchParams}:{searchParams:Promise<{
   const {profile}=await searchParams;
   const people=await directory().catch(()=>null);
   const person=people?.find(p=>p.id===profile);
-  return <main className="mx-auto w-full max-w-6xl space-y-7 px-4 py-5">
+  return <main className="gd-collection">
     {profile ? <Link className="gd-mini" href="/dashboard/photographers">← All photographers</Link> : <CategoryHeader slug="photographers"/>}
     {!people ? <p>We couldn’t load the directory. Try Fotomatic directly below.</p> :
       person ? <section className="grid items-start gap-7 md:grid-cols-[1.6fr_1fr]">

@@ -18,13 +18,13 @@ export function Portfolio({photos,name,detail=false,tone=0}:{photos:string[];nam
       if(Math.abs(delta)>50) step(delta<0?1:-1);
     }}>
     {images.length ? <img src={images[current]} alt={name+' · '+(current+1)}
-      referrerPolicy="no-referrer" className={detail?'size-full object-contain':'size-full object-cover motion-safe:transition-transform group-hover:scale-105'}
+      referrerPolicy="no-referrer" className={detail?'size-full object-contain':'size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]'}
       onError={()=>{
         const bad=images[current];
         // Skip the other URLs from an unavailable bucket on directory cards.
         setFailed(old=>[...old,...images.filter(src=>src===bad || (!detail && src.split('/o/')[0]===bad.split('/o/')[0]))]);
       }}/> :
-      <div className="grid size-full place-content-center text-center" style={{background:['#dfeade','#e5def5','#f9ddce','#dbeafb'][tone%4]}}>
+      <div className="grid size-full place-content-center text-center" style={{background:['#e0e3cc','#f3d8ae','#f4d3b9','#d7e1d9'][tone%4]}}>
         <span className="text-6xl font-semibold tracking-tighter">{name.split(/\s+/).slice(0,2).map(n=>n[0]).join('')}</span>
         {detail && <p className="mt-4 text-sm">{photos.length?'Photos temporarily unavailable':'No photos yet'}</p>}
       </div>}

@@ -1,5 +1,5 @@
 .study,.fabric {--active:none}
-.marigold .study > svg {display:block;width:100%;height:100%;overflow:visible}
+:is(.marigold,.gd-vignette) .study > svg {display:block;width:100%;height:100%;overflow:visible}
 .marigold .marigold-stoles .fabric {position:absolute;right:6%;bottom:3%;height:94%;width:auto}
 @container (min-width:700px) {
   .marigold .marigold-stoles .fabric {right:12%}
@@ -10,7 +10,7 @@
 .study .lid {transform-origin:150px 194px}
 .study .reader,.study-ebooks .base {transform-origin:150px 100px}
 @media (prefers-reduced-motion:no-preference) {
-  .marigold-card:is(:focus-visible,[data-visible]) .study, .marigold-stoles:is(:focus-visible,[data-visible]) .fabric {--active:initial}
+  .gd-vignette .study, .marigold-card:is(:focus-visible,[data-visible]) .study, .marigold-stoles:is(:focus-visible,[data-visible]) .fabric {--active:initial}
   @media (hover:hover) {
     .marigold-card:hover .study, .marigold-stoles:hover .fabric {--active:initial}
   }
@@ -87,8 +87,8 @@
 }
 @keyframes original-art {from{opacity:0}to{opacity:1}}
 .cap-study {perspective:700px}
-.marigold .cap-study > svg {position:absolute;inset:0}
-.marigold-card .cap-study .cap-turn {
+:is(.marigold,.gd-vignette) .cap-study > svg {position:absolute;inset:0}
+:is(.marigold-card,.gd-vignette) .cap-study .cap-turn {
   inset:0;
   transform-style:preserve-3d;
   transform-origin:center;
@@ -107,7 +107,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .cap-turn {transition:transform .42s ease-in-out}
-  .marigold-card:is(:focus-visible,[data-visible]) .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}
+  .gd-vignette .cap-turn, .marigold-card:is(:focus-visible,[data-visible]) .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .marigold-card:hover .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}

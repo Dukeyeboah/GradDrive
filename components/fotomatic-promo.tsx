@@ -69,7 +69,7 @@ export default function FotomaticPromo() {
             <CardTitle className="flex items-center justify-center gap-2 text-[30px] font-[650] tracking-[-1.7px] text-[#20241d]">
               <Aperture size={29} strokeWidth={1.6}/>fotomatic<span className="-ml-2 text-[#6c8b3f]">.</span>
             </CardTitle>
-            <CardDescription>Get full access on Fotomatic to compare photographers, message them and request a booking.</CardDescription>
+            <CardDescription>Compare portfolios, message photographers and book on Fotomatic.</CardDescription>
             {user && <p className='text-sm leading-relaxed text-muted-foreground text-pretty'>
               As a Grad Drive member, you get{' '}
               {loading ? (
