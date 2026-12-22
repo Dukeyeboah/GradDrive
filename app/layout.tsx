@@ -12,7 +12,7 @@ const _geist = Geist({ variable: '--geist', subsets: ['latin'] });
 
 const title = 'Grad Drive — Your next chapter starts here';
 const description = 'Practical tools, creative ideas and travel experiences for life after graduation.';
-const shareImage = 'https://www.graddrive.com/grad-drive-share.jpg';
+const shareImage = 'https://www.graddrive.com/grad-drive-share.jpg?v=drive';
 const alt = 'Grad Drive — A graduation cap at open doors leading to a sunrise.';
 
 export const metadata: Metadata = {
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
   description,
   metadataBase: new URL('https://www.graddrive.com'),
   icons: {
-    apple: [{ url: '/apple-icon.png?v=marigold', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png?v=drive', sizes: '180x180', type: 'image/png' }],
     icon: [
-      { url: '/icon.png?v=marigold', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192' },
-      { url: '/icon-512.png', sizes: '512x512' },
+      { url: '/icon.png?v=drive', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png?v=drive', sizes: '192x192' },
+      { url: '/icon-512.png?v=drive', sizes: '512x512' },
     ],
-    shortcut: '/favicon.ico?v=marigold',
+    shortcut: '/favicon.ico?v=drive',
   },
   openGraph: {
     title,
