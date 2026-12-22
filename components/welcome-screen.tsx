@@ -22,9 +22,11 @@ export const publicCatalogue = new Set([
   ...resources.map(([slug]) => '/dashboard/' + slug),
 ]);
 
+const artwork = ['ebooks', 'artworks', 'travel', '3', '4', 'resources'] as const;
+
 export function Illustration({index}: {index: number}) {
   return <div aria-hidden className="gd-illustration" style={{
-    backgroundImage: `url('/images/marigold/${index}.webp')`,
+    backgroundImage: `url('/images/marigold/${artwork[index]}.webp')`,
     backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
   }}/>;
 }
@@ -60,7 +62,7 @@ export function WelcomeScreen() {
            if (!user) { e.preventDefault(); openSignup(); }
          }}>
         <span className="flex items-center gap-2">Shop Stoles <ArrowUpRight size={20}/></span>
-        <Image src="/images/marigold/7.webp" alt="" width={720} height={480} />
+        <Image src="/images/marigold/kente.webp" alt="" width={758} height={502} />
       </a>
     </main>
   );
