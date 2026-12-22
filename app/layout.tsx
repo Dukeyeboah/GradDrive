@@ -20,13 +20,13 @@ export const metadata: Metadata = {
   description,
   metadataBase: new URL('https://www.graddrive.com'),
   icons: {
-    apple: [{ url: '/apple-icon.png?v=drive', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png?v=drive-gold', sizes: '180x180', type: 'image/png' }],
     icon: [
-      { url: '/icon.png?v=drive', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-192.png?v=drive', sizes: '192x192' },
-      { url: '/icon-512.png?v=drive', sizes: '512x512' },
+      { url: '/icon.png?v=drive-gold', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png?v=drive-gold', sizes: '192x192' },
+      { url: '/icon-512.png?v=drive-gold', sizes: '512x512' },
     ],
-    shortcut: '/favicon.ico?v=drive',
+    shortcut: '/favicon.ico?v=drive-gold',
   },
   openGraph: {
     title,
