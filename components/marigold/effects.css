@@ -10,7 +10,7 @@
 .study .lid {transform-origin:150px 194px}
 .study .reader,.study-ebooks .base {transform-origin:150px 100px}
 @media (prefers-reduced-motion:no-preference) {
-  .marigold-card:focus-visible .study, .marigold-stoles:focus-visible .fabric {--active:initial}
+  .marigold-card:is(:focus-visible,[data-visible]) .study, .marigold-stoles:is(:focus-visible,[data-visible]) .fabric {--active:initial}
   @media (hover:hover) {
     .marigold-card:hover .study, .marigold-stoles:hover .fabric {--active:initial}
   }
@@ -107,7 +107,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .cap-turn {transition:transform .42s ease-in-out}
-  .marigold-card:focus-visible .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}
+  .marigold-card:is(:focus-visible,[data-visible]) .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .marigold-card:hover .cap-turn {transform:rotateY(180deg);animation:cap-spin 1.16s cubic-bezier(.24,.08,.18,1)}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Intro from './grad-intro';
 import Link from 'next/link';
 import { cards, Fabric } from './marigold/card-art';
@@ -44,10 +45,40 @@ export function CategoryHeader({slug}: {slug: typeof resources[number][0]}) {
 }
 
 export function WelcomeScreen() {
+  const catalogue = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!catalogue.current || !('IntersectionObserver' in window)) return;
+    const touch = window.matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)');
+    const items = catalogue.current.querySelectorAll('.marigold-card, .marigold-stoles');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        // Keep the finished pose until the card leaves the screen completely.
+        if (!entry.isIntersecting) entry.target.removeAttribute('data-visible');
+        else if (entry.intersectionRatio >= 0.55) entry.target.setAttribute('data-visible', '');
+      }
+    }, { threshold: [0, 0.55] });
+
+    function reset() {
+      observer.disconnect();
+      items.forEach(item => item.removeAttribute('data-visible'));
+    }
+    function sync() {
+      reset();
+      if (touch.matches) items.forEach(item => observer.observe(item));
+    }
+    sync();
+    touch.addEventListener('change', sync);
+    return () => {
+      touch.removeEventListener('change', sync);
+      reset();
+    };
+  }, []);
+
   const { openSignup } = useLandingAuth();
   const { user } = useAuth();
   return (
-    <main className="marigold">
+    <main ref={catalogue} className="marigold">
       <Intro />
       <div className="marigold-grid">
         {resources.map(([slug,title],i) => (

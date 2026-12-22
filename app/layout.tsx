@@ -10,47 +10,36 @@ import './globals.css';
 const _geist = Geist({ variable: '--geist', subsets: ['latin'] });
 
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Grad Drive - Your Graduation Journey Partner',
-    description:
-      'Access exclusive graduation perks, digital assets, photographer network, and scholarship opportunities.',
-    metadataBase: new URL('https://graddrive.com'),
-    icons: {
-      icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/icon.png', type: 'image/png', sizes: '32x32' },
-        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
-        { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
-      ],
-      apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
-      shortcut: ['/favicon.ico'],
-    },
-    openGraph: {
-      title: 'Grad Drive - Your Graduation Journey Partner',
-      description:
-        'Access exclusive graduation perks, digital assets, photographer network, and scholarship opportunities.',
-      url: 'https://graddrive.com',
-      siteName: 'Grad Drive',
-      type: 'website',
-      images: [
-        {
-          url: '/icon-512.png',
-          width: 512,
-          height: 512,
-          alt: 'Grad Drive',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary',
-      title: 'Grad Drive - Your Graduation Journey Partner',
-      description:
-        'Access exclusive graduation perks, digital assets, photographer network, and scholarship opportunities.',
-      images: ['/icon-512.png'],
-    },
-  };
-}
+const title = 'Grad Drive — Your next chapter starts here';
+const description = 'Practical tools, creative ideas and travel experiences for life after graduation.';
+const shareImage = 'https://www.graddrive.com/grad-drive-share.jpg';
+const alt = 'Grad Drive — A graduation cap at open doors leading to a sunrise.';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  metadataBase: new URL('https://www.graddrive.com'),
+  icons: {
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192' },
+      { url: '/icon-512.png', sizes: '512x512' },
+    ],
+    shortcut: '/favicon.ico?v=marigold',
+  },
+  openGraph: {
+    title,
+    description,
+    siteName: 'Grad Drive',
+    type: 'website',
+    images: [{ url: shareImage, width: 1200, height: 630, alt }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{ url: shareImage, alt }],
+  },
+};
 
 export default function RootLayout({
   children,
