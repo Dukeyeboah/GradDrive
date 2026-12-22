@@ -22,7 +22,6 @@ import {
 } from 'firebase/firestore';
 import { db } from './config';
 import { publishGradDriverPublicProfile } from './firestore';
-import { readGradDriveAccessUnlocked } from '@/lib/config/user';
 
 const googleProvider = new GoogleAuthProvider();
 // Add additional scopes if needed
@@ -179,24 +178,6 @@ export async function signInWithGoogle(
     const userDoc = await getDoc(doc(db, 'users', user.uid));
 
     const isNewUser = !userDoc.exists();
-
-    if (isNewUser && finalRole === 'user') {
-      const passkeyOk =
-        typeof window !== 'undefined' && readGradDriveAccessUnlocked();
-      if (!passkeyOk) {
-        try {
-          await deleteUser(user);
-        } catch {
-          /* ignore */
-        }
-        return {
-          user: null,
-          error:
-            'Access restricted. On the Grad Drive home page, choose Get access and enter your passkey, then sign in with Google again to create your account.',
-          isNewUser: true,
-        };
-      }
-    }
 
     if (isNewUser) {
       const userData: UserData = {

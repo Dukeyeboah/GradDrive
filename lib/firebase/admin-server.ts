@@ -18,7 +18,7 @@ function getServiceAccountJson(): Record<string, unknown> {
  */
 export function getAdminApp(): App {
   if (app) return app;
-  const existing = getApps()[0];
+  const existing = getApps().find(candidate => candidate.name === '[DEFAULT]');
   if (existing) {
     app = existing;
     return app;

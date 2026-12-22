@@ -178,7 +178,9 @@ function AppTile({
     </span>
   );
 
-  const content = (
+  const content = size === 'lg' ? (
+    <><Icon size={20} strokeWidth={1.6}/><span>{app.label}</span></>
+  ) : (
     <>
       {face}
       {label}
@@ -189,7 +191,7 @@ function AppTile({
     'group flex w-full flex-col items-center justify-start rounded-2xl border-none bg-transparent',
     'cursor-pointer transition-all duration-300 hover:-translate-y-0.5',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-    size === 'lg' ? 'gap-2.5 p-1.5' : 'gap-1.5 p-1',
+    size === 'lg' ? 'gd-tool' : 'gap-1.5 p-1',
   );
 
   let control: React.ReactNode;
@@ -307,11 +309,13 @@ export function DashboardAppLauncher({
         className={cn(
           'mx-auto grid justify-items-center',
           columns === 'home'
-            ? 'max-w-5xl grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-9 md:grid-cols-7 md:gap-x-9 md:gap-y-10'
+            ? 'w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3'
             : 'grid-cols-3 gap-x-3 gap-y-4',
         )}
       >
-        {DASHBOARD_APP_LAUNCHER.map((app, index) => (
+        {DASHBOARD_APP_LAUNCHER.filter(app => columns !== 'home' ||
+          !['dashboard','explore','photography','caps','posters','ebooks','scholarships','culture','travel','shop'].includes(app.id)
+        ).map((app, index) => (
           <AppTile
             key={app.id}
             app={app}

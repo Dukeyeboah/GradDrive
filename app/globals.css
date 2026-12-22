@@ -5,25 +5,25 @@
 
 :root {
   /* Clean paper aesthetic with warm Ghana-inspired accents */
-  --background: oklch(0.99 0.002 85);
-  --foreground: oklch(0.25 0.01 65);
+  --background: #fafafc;
+  --foreground: #19263f;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.01 65);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.01 65);
-  --primary: oklch(0.35 0.08 65);
+  --primary: #202e49;
   --primary-foreground: oklch(0.99 0.002 85);
-  --secondary: oklch(0.92 0.01 80);
+  --secondary: #edf0e6;
   --secondary-foreground: oklch(0.35 0.08 65);
-  --muted: oklch(0.95 0.005 75);
+  --muted: #eff1ea;
   --muted-foreground: oklch(0.5 0.02 65);
-  --accent: oklch(0.65 0.15 45);
+  --accent: #40567b;
   --accent-foreground: oklch(0.99 0.002 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0.002 85);
-  --border: oklch(0.88 0.008 75);
-  --input: oklch(0.88 0.008 75);
-  --ring: oklch(0.65 0.15 45);
+  --border: #e3e6dc;
+  --input: #d9ddd2;
+  --ring: #829457;
   --chart-1: oklch(0.65 0.15 45);
   --chart-2: oklch(0.55 0.12 35);
   --chart-3: oklch(0.45 0.1 25);
@@ -77,7 +77,7 @@
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
+  --font-sans: var(--geist), Arial, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -149,4 +149,140 @@
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+}
+
+.gd-action, .gd-tool, .gd-photo span {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  font-weight:600;
+  font-size:.9rem;
+}
+.gd-action {
+  background:#d4f783;
+  color:#20241d;
+  padding:.95rem 1.45rem;
+  border-radius:99px;
+  cursor:pointer;
+}
+.gd-action:hover { background:#c2eb64 }
+.gd-tool {
+  flex-direction:row;
+  justify-content:flex-start;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:1.15rem .85rem;
+  text-align:left;
+}
+.gd-tool:hover { background:var(--secondary) }
+.gd-photo {
+  position:relative;
+  width:100%;
+  aspect-ratio:1.3;
+  border-radius:1.15rem;
+  overflow:hidden;
+  cursor:pointer;
+  align-self:start;
+}
+.gd-photo span {
+  position:absolute;
+  inset:0;
+  justify-content:space-between;
+  align-items:flex-end;
+  background:linear-gradient(transparent 32%,rgb(0 0 0/.8));
+  padding:clamp(.75rem,1.5vw,1.45rem);
+  color:white;
+  font-size:clamp(.85rem,1.55vw,1.35rem);
+  letter-spacing:-.04em;
+  text-align:left;
+}
+.gd-photo svg { flex-shrink:0; margin-bottom:.15em }
+@keyframes gd-rise { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:none} }
+@media(prefers-reduced-motion:no-preference){
+  .gd-enter {animation:gd-rise .6s ease-out}
+  @supports(animation-timeline:view()){
+    .gd-photo {animation:gd-rise linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+  }
+}
+.gd-art {position:relative;overflow:hidden;aspect-ratio:1;border-radius:1.2rem;background:var(--muted)}
+.gd-art div {position:absolute;inset:0;transition:transform .4s}
+.gd-art span {position:absolute;inset:auto 6% 0;height:21%;display:flex;align-items:center;justify-content:space-between;color:#161713;font-size:clamp(.86rem,2vw,1.4rem);letter-spacing:-.045em;font-weight:600}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.gd-art:hover div{transform:scale(1.025)}}
+.gd-illustration {background-image:url('/images/grad-pastels.png');background-size:300% 200%}
+.gd-art span {color:#17253e;line-height:1.05;font-size:clamp(.78rem,1.85vw,1.3rem)}
+.gd-art svg {flex-shrink:0}
+.gd-heading {display:flex;align-items:center;overflow:hidden;border-radius:1.25rem;color:#17253e}
+.gd-heading .gd-illustration {width:36%;max-width:14rem;aspect-ratio:1;align-self:center;mask-image:linear-gradient(to right,transparent,#000 12%)}
+@media(max-width:410px){.gd-art span{font-size:3.35vw}.gd-art svg{width:14px}}
+.gd-admin [data-slot=card] {border-radius:1.35rem;box-shadow:none}
+.gd-admin h1 {letter-spacing:-.05em}
+.gd-stats button {background:#dfebdd;border:none;box-shadow:none}
+.gd-stats button:nth-child(2){background:#e8e1f6}
+.gd-stats button:nth-child(3){background:#dceafb}
+.gd-stats button:nth-child(4){background:#fbe1d7}
+.gd-stats button:nth-child(5){background:#fff0cb}
+.gd-gallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:2rem 1rem}
+.gd-cover {display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;background:#edf0f5;border-radius:1rem;cursor:pointer}
+.gd-mini {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .95rem;border:1px solid #dfe2e9;border-radius:999px;font-size:.82rem;font-weight:550;cursor:pointer}
+.gd-mini:hover {background:#edf0f5}
+.gd-mini:disabled {opacity:.55;cursor:default}
+
+/* Marigold catalogue */
+body:has(.marigold-nav), .marigold {
+  background: #f8ebd8;
+  color: #302319;
+}
+body:has(.marigold-nav)::after, body:not(:has(.marigold-nav)) .marigold::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .21;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.88' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.marigold {position:relative}
+body:not(:has(.marigold-nav)) .marigold::after {position:absolute}
+.marigold-nav>div,.marigold {
+  width:100%; max-width:1120px; margin:auto;
+  font-family:Arial,sans-serif;
+}
+.marigold-nav>div {padding-inline:clamp(14px,4vw,44px);height:clamp(58px,10vw,80px);gap:clamp(10px,4vw,28px)}
+.marigold-nav a {font-size:clamp(17px,4.5vw,24px);letter-spacing:-.05em}
+.marigold-nav button:last-child {background:#eda840;color:#261808;padding:7px 17px;font-weight:500}
+.marigold {--gap:clamp(6px,1.45vw,17px);padding:0 clamp(8px,2vw,24px) 24px;container-type:inline-size}
+.marigold-hero {position:relative;isolation:isolate;padding:4% 0 12% 4%;overflow:hidden}
+.marigold-hero h1,.marigold-stoles {font:normal 10.1cqw/.98 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+.marigold-hero p {font-size:3.28cqw;line-height:1.32;letter-spacing:-.035em;margin-top:2.8%}
+.marigold-hero img {position:absolute;bottom:0;right:-8%;width:54%;height:92%;z-index:-1}
+.marigold-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.marigold-card,.marigold-stoles {
+  position:relative;display:block;overflow:hidden;border:1px solid #fffaf1;
+  background:linear-gradient(115deg,#ffefd9,#f6e3c6);border-radius:clamp(13px,3.5vw,20px);
+  box-shadow:0 3px 5px #57331222,0 1px 1px #50351922;
+}
+.marigold-card {aspect-ratio:1.38}
+.marigold-card div {position:absolute;inset:4% 2% 22%}
+.marigold-card:nth-child(3) div {inset:0 0 22%;background-size:cover!important}
+.marigold-card span {position:absolute;inset:auto 5% 0 7%;height:23%;display:flex;align-items:center;justify-content:space-between;font-size:4.25cqw;letter-spacing:-.04em;font-weight:500}
+.marigold svg {width:1.08em;height:1.08em;stroke-width:1.65}
+.marigold-stoles {margin-top:var(--gap);aspect-ratio:3.4;font-size:6.2cqw}
+.marigold-stoles span {position:absolute;left:3%;top:29%;gap:.25em}
+.marigold-stoles svg {width:.86em}
+.marigold-stoles img {position:absolute;right:6%;bottom:3%;height:94%;width:auto}
+@container (min-width:700px) {
+  .marigold-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .marigold-hero {padding:2% 0 4% 2%}
+  .marigold-hero img {width:39%;right:2%}
+  .marigold-hero h1 {font-size:7.3cqw}
+  .marigold-hero p {font-size:2cqw;margin-top:1.6%}
+  .marigold-card {aspect-ratio:1.6}
+  .marigold-card span {font-size:2.05cqw}
+  .marigold-stoles {aspect-ratio:5.8;font-size:4.5cqw}
+  .marigold-stoles img {right:12%}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .marigold a {transition:transform .22s}
+  .marigold a:hover {transform:translateY(-3px)}
 }

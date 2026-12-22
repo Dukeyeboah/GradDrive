@@ -185,11 +185,11 @@ export default function AdminDashboardPage() {
   const statLoading = loading || !analytics;
 
   return (
-    <div className='space-y-10 p-4 sm:p-6 lg:p-8'>
+    <div className='space-y-6 p-4 sm:p-6 lg:p-8'>
       <div className='space-y-2'>
         <div className='flex flex-wrap items-center gap-3'>
           <h1 className='text-3xl font-bold tracking-tight text-foreground md:text-4xl'>
-            Admin dashboard
+            Overview
           </h1>
           <Badge
             variant='secondary'
@@ -198,12 +198,9 @@ export default function AdminDashboardPage() {
             {roleDisplay}
           </Badge>
         </div>
-        <p className='max-w-2xl text-muted-foreground text-pretty leading-relaxed'>
-          Platform overview and quick access to management tools.
-        </p>
       </div>
 
-      <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+      <div className='gd-stats grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5'>
         {statDefs.map((stat) => (
           <AdminStatCard
             key={stat.key}

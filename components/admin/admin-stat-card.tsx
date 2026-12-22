@@ -35,37 +35,11 @@ export function AdminStatCard({
         onClick && !loading && 'cursor-pointer',
       )}
     >
-      <div
-        className='absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-muted/80 text-muted-foreground transition-colors duration-300 group-hover:text-accent'
-        aria-hidden
-      >
-        {loading ? (
-          <Loader2 className='h-3.5 w-3.5 animate-spin' />
-        ) : (
-          <Icon className='h-3.5 w-3.5' strokeWidth={2} />
-        )}
+      <div className="mb-4 flex items-center justify-between gap-2 text-sm font-medium">
+        {label}{loading ? <Loader2 size={17} className="animate-spin"/> : <Icon size={19}/>}
       </div>
-      <div className='flex gap-4 pr-10'>
-        <div
-          className={cn(
-            'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out',
-            iconBgClassName,
-          )}
-        >
-          {loading ? (
-            <Loader2 className='h-6 w-6 animate-spin text-white' />
-          ) : (
-            <Icon className='h-7 w-7 text-white' strokeWidth={1.75} />
-          )}
-        </div>
-        <div className='min-w-0 flex-1 space-y-1'>
-          <p className='text-sm font-medium text-muted-foreground'>{label}</p>
-          <p className='text-3xl font-bold tracking-tight text-foreground tabular-nums'>
-            {value}
-          </p>
-          <p className='text-xs text-muted-foreground'>{descriptor}</p>
-        </div>
-      </div>
+      <span className="text-3xl font-semibold tracking-tight tabular-nums">{value}</span>
+      <span className="sr-only">{descriptor}</span>
     </button>
   );
 }

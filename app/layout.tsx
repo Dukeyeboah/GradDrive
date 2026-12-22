@@ -1,14 +1,14 @@
 import type React from 'react';
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { DataProvider } from '@/contexts/DataContext';
 import { ViewModeProvider } from '@/contexts/ViewModeContext';
 import './globals.css';
 
-const _geist = Geist({ subsets: ['latin'] });
-const _geistMono = Geist_Mono({ subsets: ['latin'] });
+const _geist = Geist({ variable: '--geist', subsets: ['latin'] });
+
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -59,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={`font-sans antialiased`}>
+      <body className={`${_geist.variable} font-sans antialiased`}>
         <AuthProvider>
           <ViewModeProvider>
             <DataProvider>{children}</DataProvider>

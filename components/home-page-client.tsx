@@ -17,9 +17,6 @@ export function HomePageClient() {
     setMounted(true);
   }, []);
 
-  // Only redirect when Firestore has a user profile. Otherwise a Google popup can
-  // briefly set `user` before our flow rolls back (no passkey), which used to send
-  // people to /dashboard and feel like a long lag before the gate appeared.
   useEffect(() => {
     if (authLoading || !user || !userData) return;
     router.replace(getDefaultAppHome(userData.role));
@@ -39,7 +36,7 @@ export function HomePageClient() {
       <div className='min-h-screen flex flex-col bg-background'>
         <div className='h-16 md:h-[4.25rem] border-b border-border/60 bg-background' />
         <div className='flex-1 flex items-center justify-center text-muted-foreground text-sm'>
-          Taking you to your dashboard…
+          Opening Grad Drive…
         </div>
       </div>
     );

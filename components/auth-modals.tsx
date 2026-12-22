@@ -22,7 +22,6 @@ import {
   getUserData,
 } from "@/lib/firebase/auth"
 import { getUserRole } from "@/lib/firebase/firestore"
-import { readGradDriveAccessUnlocked } from "@/lib/config/user"
 import { useToast } from "@/hooks/use-toast"
 import { FirstTimeProfileModal } from "@/components/first-time-profile-modal"
 
@@ -31,7 +30,6 @@ interface AuthModalsProps {
   onOpenChange: (open: boolean) => void
   mode: "login" | "signup"
   onModeChange: (mode: "login" | "signup") => void
-  onSignupBlockedWithoutPasskey?: () => void
 }
 
 export function AuthModals({
@@ -39,7 +37,6 @@ export function AuthModals({
   onOpenChange,
   mode,
   onModeChange,
-  onSignupBlockedWithoutPasskey,
 }: AuthModalsProps) {
   const router = useRouter()
   const { toast } = useToast()
@@ -81,24 +78,11 @@ export function AuthModals({
           } else if (role === "photographer-admin") {
             router.push("/photographer-admin/dashboard")
           } else {
-            router.push("/dashboard")
+            if (!window.location.pathname.startsWith("/dashboard/")) router.push("/dashboard")
           }
           router.refresh()
         }
       } else {
-        if (!readGradDriveAccessUnlocked()) {
-          toast({
-            title: "Passkey required",
-            description:
-              "Unlock sign-up with your access passkey first (Get access on the home page).",
-            variant: "destructive",
-          })
-          onOpenChange(false)
-          onSignupBlockedWithoutPasskey?.()
-          setLoading(false)
-          return
-        }
-
         const { user, error } = await signUpEmailPassword(
           formData.email,
           formData.password,
@@ -119,7 +103,7 @@ export function AuthModals({
           onOpenChange(false)
           const existing = await getUserData(user.uid)
           if (existing?.collegeName != null || existing?.graduationYear != null) {
-            router.push("/dashboard")
+            if (!window.location.pathname.startsWith("/dashboard/")) router.push("/dashboard")
             router.refresh()
           } else {
             setNewUserUid(user.uid)
@@ -140,18 +124,6 @@ export function AuthModals({
   }
 
   const handleGoogleAuth = async () => {
-    if (mode === "signup" && !readGradDriveAccessUnlocked()) {
-      toast({
-        title: "Passkey required",
-        description:
-          "Unlock sign-up with your access passkey first, then use Google again.",
-        variant: "destructive",
-      })
-      onOpenChange(false)
-      onSignupBlockedWithoutPasskey?.()
-      return
-    }
-
     setLoading(true)
     try {
       const { user, error } = await signInWithGoogle("user")
@@ -167,7 +139,7 @@ export function AuthModals({
             ? "No Grad Drive account yet"
             : "Sign-in failed",
           description: noGradDriveAccount
-            ? "This Google account is not registered with Grad Drive, or you still need to unlock access with your passkey on the home page before creating an account. Use Log in only if you have already signed up."
+            ? "Create an account to continue."
             : err,
           variant: "destructive",
           duration: noGradDriveAccount ? 14_000 : 7_000,
@@ -188,7 +160,7 @@ export function AuthModals({
         } else if (role === "photographer-admin") {
           router.push("/photographer-admin/dashboard")
         } else {
-          router.push("/dashboard")
+          if (!window.location.pathname.startsWith("/dashboard/")) router.push("/dashboard")
         }
         router.refresh()
       }
@@ -215,7 +187,7 @@ export function AuthModals({
           <DialogDescription>
             {mode === "login"
               ? "Continue with Google (recommended), or use email and password below."
-              : "Continue with Google (recommended) after unlocking with your passkey, or use email below."}
+              : "Continue with Google (recommended), or use email below."}
           </DialogDescription>
         </DialogHeader>
         <Card className="border-0 shadow-none">
@@ -342,7 +314,7 @@ export function AuthModals({
           onComplete={() => {
             setNewUserUid(null)
             setNewUserName(null)
-            router.push("/dashboard")
+            if (!window.location.pathname.startsWith("/dashboard/")) router.push("/dashboard")
             router.refresh()
           }}
         />

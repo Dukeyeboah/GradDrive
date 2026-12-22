@@ -89,6 +89,7 @@ export function AdminHeader() {
           <Menu className='h-5 w-5' />
         </Button>
 
+        <Link href="/admin/dashboard" className="text-xl font-bold tracking-tight">Grad Drive <span className="text-sm font-medium text-slate-500">Admin</span></Link>
         <div className='flex flex-1 items-center justify-end gap-2 sm:gap-4'>
           <Button
             variant='ghost'

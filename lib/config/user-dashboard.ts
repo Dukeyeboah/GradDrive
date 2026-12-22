@@ -30,7 +30,7 @@ export const DASHBOARD_CATEGORY_CARDS: CategoryCardConfig[] = [
     imageSrc: '/images/categories/posters.jpeg',
   },
   {
-    title: 'Travel opportunities',
+    title: 'Travel',
     description: 'Tours and exclusive travel offers.',
     href: '/dashboard/discounts',
     ctaLabel: 'Access',
@@ -51,15 +51,15 @@ export const DASHBOARD_CATEGORY_CARDS: CategoryCardConfig[] = [
     imageSrc: '/images/categories/scholarships.jpeg',
   },
   {
-    title: 'Cultural Content',
-    description: 'Kente, heritage, and grad history.',
-    href: '/dashboard/kente-history',
+    title: 'Digital Resources',
+    description: 'Track applications and plan a budget.',
+    href: '/dashboard/digital-resources',
     ctaLabel: 'Explore',
     imageSrc: '/images/categories/cultural_content.jpeg',
   },
 ];
 
-/** Featured row on home: Ebooks, Posters, Photography, Travel Opportunities. */
+/** Featured row on home: Ebooks, Posters, Photography, Travel. */
 export const DASHBOARD_HOME_OFFERING_CARDS: CategoryCardConfig[] = [
   {
     title: 'Ebooks & Guides',
@@ -83,7 +83,7 @@ export const DASHBOARD_HOME_OFFERING_CARDS: CategoryCardConfig[] = [
     imageSrc: '/images/categories/photography.jpeg',
   },
   {
-    title: 'Travel Opportunities',
+    title: 'Travel',
     description: 'Tours and exclusive travel offers.',
     href: '/dashboard/discounts',
     ctaLabel: 'Access',
@@ -117,11 +117,11 @@ export const DASHBOARD_SEARCH_ROUTES: { keywords: string[]; href: string }[] =
       href: '/dashboard/scholarship',
     },
     {
-      keywords: ['travel', 'ghana', 'tour', 'trip', 'hos', 'opportunity'],
+      keywords: ['retreat', 'travel', 'ghana', 'tour', 'trip', 'hos', 'opportunity'],
       href: '/dashboard/discounts',
     },
     { keywords: ['alumni', 'club', 'event', 'community'], href: '/dashboard/alum-club' },
-    { keywords: ['kente', 'history', 'culture'], href: '/dashboard/kente-history' },
+    { keywords: ['digital', 'resources', 'budget', 'applications'], href: '/dashboard/digital-resources' },
     { keywords: ['account', 'profile', 'setting'], href: '/dashboard/account' },
     {
       keywords: [

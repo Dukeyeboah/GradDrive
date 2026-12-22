@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
+  Plane,
   LayoutDashboard,
   Users,
   Camera,
@@ -24,9 +25,10 @@ import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
   { href: '/admin/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
+  { href: '/admin/travel', label: 'Travel', icon: Plane },
   { href: '/admin/users', label: 'Users', icon: Users },
   { href: '/admin/photographers', label: 'Fotomatic', icon: Camera },
-  { href: '/admin/posters', label: 'Posters', icon: FileImage },
+  { href: '/admin/posters', label: 'Artworks', icon: FileImage },
   { href: '/admin/cap-designs', label: 'Cap Designs', icon: GraduationCap },
   { href: '/admin/ebooks', label: 'E-books', icon: BookOpen },
   { href: '/admin/scholarship', label: 'Scholarships', icon: Award },
@@ -137,4 +139,13 @@ export function AdminSidebar() {
       <AdminSidebarNav />
     </aside>
   );
+}
+
+export function AdminTabs() {
+  const path = usePathname();
+  return <nav aria-label="Admin" className="hidden flex-wrap gap-1 px-6 py-3 md:flex">
+    {navItems.map(({href,label,end})=><Link key={href} href={href}
+      aria-current={navActive(path,href,end)?'page':undefined}
+      className="rounded-full px-3 py-2 text-sm font-medium hover:bg-white aria-[current=page]:bg-primary aria-[current=page]:text-white">{label}</Link>)}
+  </nav>;
 }

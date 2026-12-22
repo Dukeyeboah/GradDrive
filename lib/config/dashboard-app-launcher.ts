@@ -140,11 +140,11 @@ export const DASHBOARD_APP_LAUNCHER: DashboardAppItem[] = [
   },
   {
     id: 'culture',
-    label: 'Cultural',
-    href: '/dashboard/kente-history',
+    label: 'Digital Resources',
+    href: '/dashboard/digital-resources',
     action: 'navigate',
     icon: Landmark,
-    imageSrc: '/images/app-icons/culture.jpg',
+    imageSrc: '/images/app-icons/tools.jpg',
     gradient: { from: 'hsla(300, 55%, 88%, 0.9)', to: 'hsla(270, 60%, 82%, 0.85)' },
   },
   {
