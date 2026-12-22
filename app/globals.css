@@ -255,7 +255,7 @@ body:not(:has(.marigold-nav)) .marigold::after {position:absolute}
 .marigold-hero {position:relative;isolation:isolate;padding:4% 0 12% 4%;overflow:hidden}
 .marigold-hero h1,.marigold-stoles {font:normal 9.7cqw/.98 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
 .marigold-hero p {font-size:3.28cqw;line-height:1.32;letter-spacing:-.035em;margin-top:2.8%}
-.marigold-hero img {position:absolute;bottom:4%;right:-5%;width:47%;height:73%;object-fit:cover;z-index:-1}
+.marigold-hero :is(img,.threshold) {position:absolute;bottom:4%;right:-5%;width:47%;height:73%;object-fit:cover;z-index:-1}
 .marigold-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .marigold-card,.marigold-stoles {
   position:relative;display:block;overflow:hidden;border:1px solid #fffaf1;
@@ -273,7 +273,7 @@ body:not(:has(.marigold-nav)) .marigold::after {position:absolute}
 @container (min-width:700px) {
   .marigold-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
   .marigold-hero {padding:2% 0 4% 2%}
-  .marigold-hero img {width:39%;right:2%;height:92%;object-fit:contain}
+  .marigold-hero :is(img,.threshold) {width:39%;right:2%;height:92%;object-fit:contain}
   .marigold-hero h1 {font-size:7.3cqw}
   .marigold-hero p {font-size:2cqw;margin-top:1.6%}
   .marigold-card {aspect-ratio:1.6}

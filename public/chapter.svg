@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 502" width="758" height="502">
+<title>From graduation to the city</title>
+<style>
+@media(prefers-reduced-motion:no-preference){
+ /* Each spine settles at a slightly different angle and weight. */
+ .volume{
+  --start:translate(-36px,-510px) rotate(-9deg);
+  --lift:translateY(-7px) rotate(.8deg);
+  transform-origin:365px 455px;animation:drop .84s both
+ }
+ .second{
+  --start:translate(47px,-450px) rotate(11deg);
+  --lift:translateY(-14px) rotate(-1.6deg);
+  transform-origin:395px 380px;animation-duration:.75s;animation-delay:.31s
+ }
+ .third{
+  --start:translate(-22px,-390px) rotate(-6deg);
+  --lift:translateY(-9px) rotate(1.2deg);
+  transform-origin:435px 310px;animation-duration:.69s;animation-delay:.6s
+ }
+ @keyframes drop{
+  0%{transform:var(--start);animation-timing-function:cubic-bezier(.34,.07,.71,.39)}
+  64%{transform:none;animation-timing-function:ease-out}
+  79%{transform:var(--lift);animation-timing-function:ease-in}
+  92%{transform:none}
+  96%{transform:translateY(-1.5px)}
+  100%{transform:none}
+ }
+ /* Separate horizontal travel from gravity and rotation. */
+ .throw{animation:cross 1.02s .56s cubic-bezier(.22,.42,.58,.85) both}
+ @keyframes cross{from{transform:translateX(-362px)}to{transform:translateX(0)}}
+ .arc{animation:toss 1.36s .56s both}
+ @keyframes toss{
+  0%{transform:translateY(-146px);animation-timing-function:cubic-bezier(.33,.67,.67,1)}
+  31%{transform:translateY(-249px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}
+  75%{transform:translateY(0);animation-timing-function:ease-out}
+  84%{transform:translateY(-16px);animation-timing-function:ease-in}
+  93%{transform:translateY(0)}
+  97%{transform:translateY(-2px)}
+ }
+ .cap{transform-origin:241px 384px;animation:spin 1.36s .56s both}
+ @keyframes spin{
+  0%{transform:rotate(-535deg);animation-timing-function:cubic-bezier(.3,.32,.66,.78)}
+  75%{transform:rotate(7deg)}
+  85%{transform:rotate(-5deg)}
+  93%{transform:rotate(2deg)}
+  100%{transform:rotate(0)}
+ }
+ .cord{transform-origin:187px 388px;animation:sway 1.69s .56s both}
+ @keyframes sway{
+  0%{transform:rotate(65deg)}
+  38%{transform:rotate(47deg)}
+  60%{transform:rotate(27deg)}
+  71%{transform:rotate(-34deg)}
+  82%{transform:rotate(16deg)}
+  92%{transform:rotate(-6deg)}
+ }
+ .hill{animation:fade 1.02s 1.32s ease-in-out both}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+ .path{animation:draw 1.04s 1.78s ease-in-out both}
+ @keyframes draw{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+ .building{animation:rise .8s 2.52s both}
+ .tower{animation-delay:2.68s}
+ .east{animation-delay:2.82s}
+ .sun{animation:rise 1.52s 2.65s both}
+ @keyframes rise{from{transform:translateY(205px)}}
+}
+</style>
+<defs>
+ <linearGradient id="light" x2=".2" y2="1"><stop stop-color="#ffc451"/><stop offset="1" stop-color="#dd8734"/></linearGradient>
+ <linearGradient id="paper"><stop stop-color="#b68046"/><stop offset=".16" stop-color="#ffdda3"/><stop offset="1" stop-color="#fff1cf"/></linearGradient>
+ <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 1H5" stroke="#b28347" opacity=".35"/></pattern>
+ <filter id="grain"><feTurbulence baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+ <clipPath id="horizon"><path d="M245 0H665V193L440 195 245 204Z"/></clipPath>
+
+ <g id="book">
+  <path fill="currentColor" d="M16 44L170 0 460 11Q470 12 465 20L464 71Q471 75 464 80L308 124 14 108Q-6 79 16 44"/>
+  <path fill="#000" opacity=".22" d="M15 44L306 57Q290 90 308 124L14 108Q-5 81 15 44"/>
+  <path id="edge" fill="url(#paper)" d="M308 63L461 20Q451 42 461 72L308 116Q292 93 308 63"/>
+  <use href="#edge" fill="url(#lines)"/>
+  <path d="M14 49L301 62" stroke="#fff0bc" opacity=".3" stroke-width="2"/>
+ </g>
+</defs>
+<g filter="url(#grain)">
+ <g class="volume"><use href="#book" x="132" y="363" color="#195953"/></g>
+ <g class="volume second"><use href="#book" x="207" y="292" color="#df9024" transform="translate(31 0) scale(.84 1)"/></g>
+ <g class="volume third"><use href="#book" color="#bc5427" transform="translate(297 221) scale(.61 1)"/></g>
+ <g clip-path="url(#horizon)">
+  <circle class="sun" cx="454" cy="106" r="91" fill="url(#light)"/>
+  <g fill="#235951">
+   <path class="building" d="M386 198V135H411V198M419 198V111H448V198"/>
+   <path class="building tower" d="M454 198V94H478V198M489 198V76H495V63H499V49H503V63H509V76H514V198"/>
+   <path class="building east" d="M523 198V104H550V198M558 198V132H583V198"/>
+  </g>
+  <g fill="#f9e0ac">
+   <path class="building" d="M411 135l6 4v58h-6M448 111l6 4v80h-6"/>
+   <path class="building tower" d="M478 94l8 4v100h-8M514 76l7 4v120h-7"/>
+   <path class="building east" d="M550 104l7 4v90h-7"/>
+  </g>
+ </g>
+ <g class="hill">
+  <path fill="#427d70" d="M270 209Q364 144 471 173Q548 138 638 209L457 233Z"/>
+  <path fill="#225d56" d="M276 209Q330 179 426 195Q525 150 638 209L450 233Z"/>
+  <path class="path" fill="#fff2d5" d="M392 229C385 206 531 191 466 171L477 171C557 195 451 207 456 229Z"/>
+ </g>
+ <g class="throw"><g class="arc"><g class="cap">
+  <path fill="#171c1c" d="M182 371L306 372V414Q256 447 180 412Z"/>
+  <path fill="#303130" d="M130 370L241 328L353 363L243 408Z"/>
+  <path d="M130 370L243 408L353 363" stroke="#161c1b" stroke-width="5" fill="none"/>
+  <path d="M243 365L187 388" fill="none" stroke="#ecad36" stroke-width="5"/>
+  <ellipse cx="243" cy="365" rx="10" ry="6" fill="#151a1a"/>
+  <g class="cord" fill="#f0ad32"><path d="M187 387V418" stroke="#e8a131" stroke-width="4"/>
+  <circle cx="187" cy="419" r="7"/><path d="M182 425L176 458Q188 464 200 457L192 425Z"/>
+  <path d="M186 429L184 458M190 429L193 458" stroke="#b8731a" fill="none"/></g>
+ </g>
+</g></g></g></svg>

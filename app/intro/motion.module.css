@@ -1,0 +1,5 @@
+.stage {width:120%; margin-left:-10%; position:relative}
+.stage object {display:block; width:100%;aspect-ratio:758/502;pointer-events:none}
+@media(max-width:740px){
+ .stage {width:min(75vw,350px);margin:0}
+}

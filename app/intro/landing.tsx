@@ -1,3 +1,4 @@
+import Motion from './motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -10,15 +11,15 @@ const highlights = [
   ['travel', 'Explore', 'Discover Ghana through a week of art, food and culture.'],
 ];
 
-export default function Landing({ illustration }: { illustration?: React.ReactNode }) {
+export default function Landing({ illustration = <Motion />, catalogueHref = '/dashboard' }: { illustration?: React.ReactNode; catalogueHref?: string }) {
   return (
     <HomePageClient>
       <main className={styles.page}>
-        <section className={styles.hero}>
+        <section className={styles.hero} data-motion={illustration ? true : undefined}>
           <div>
-            <h1>Your next chapter<br /><em>starts here.</em></h1>
+            <h1><span>Your next chapter</span><br /><em>starts here.</em></h1>
             <p>Grad Drive brings together practical tools, creative ideas and travel experiences for life after graduation.</p>
-            <Link href="/dashboard">Explore Grad Drive <ArrowRight size={20} /></Link>
+            <Link href={catalogueHref}>Explore Grad Drive <ArrowRight size={20} /></Link>
           </div>
           {illustration ?? <Image priority alt="" src="/images/marigold/steps.webp" width={758} height={502} />}
         </section>

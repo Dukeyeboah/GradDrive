@@ -62,3 +62,17 @@
   .highlights p {margin-top:5px;font-size:14px}
 }
 @keyframes drift { 50% { transform:translateY(-4px) } }
+@media (prefers-reduced-motion:no-preference) {
+  .hero[data-motion] h1 > *:not(br) {
+    display:inline-block;
+    animation:arrive .92s cubic-bezier(.2,.75,.24,1) .12s both;
+  }
+  .hero[data-motion] h1 > em {animation-delay:.75s}
+  .hero[data-motion] p {animation:arrive .8s ease-out 1.12s both}
+  .hero[data-motion] a {animation:arrive .68s ease-out 1.42s both}
+  .hero[data-motion] a:focus-visible {animation:none}
+}
+@keyframes arrive {
+  from {opacity:0;translate:0 20px;clip-path:inset(0 -10% 100%)}
+  to {opacity:1;translate:0 0;clip-path:inset(-15% -10% -25%)}
+}

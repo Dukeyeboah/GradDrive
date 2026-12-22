@@ -2,7 +2,7 @@
 
 import Intro from './grad-intro';
 import Link from 'next/link';
-import Image from 'next/image';
+import { cards, Fabric } from './marigold/card-art';
 import { ArrowUpRight } from 'lucide-react';
 import { useLandingAuth } from '@/contexts/LandingAuthContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -52,7 +52,7 @@ export function WelcomeScreen() {
       <div className="marigold-grid">
         {resources.map(([slug,title],i) => (
           <Link key={slug} href={`/dashboard/${slug}`} className="marigold-card">
-            <Illustration index={i}/>
+            {cards[slug] ?? <Illustration index={i}/>}
             <span>{title}<ArrowUpRight size={18}/></span>
           </Link>
         ))}
@@ -62,7 +62,7 @@ export function WelcomeScreen() {
            if (!user) { e.preventDefault(); openSignup(); }
          }}>
         <span className="flex items-center gap-2">Shop Stoles <ArrowUpRight size={20}/></span>
-        <Image src="/images/marigold/kente.webp" alt="" width={758} height={502} />
+        <Fabric />
       </a>
     </main>
   );
