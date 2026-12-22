@@ -1,5 +1,5 @@
-import { HomePageClient } from '@/components/home-page-client';
+import Landing from './intro/landing';
 
-export default function HomePage() {
-  return <HomePageClient />;
+export default function Page() {
+  return <Landing />;
 }

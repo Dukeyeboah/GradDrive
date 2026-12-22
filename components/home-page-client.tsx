@@ -3,12 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PublicNav } from '@/components/public-nav';
-import { WelcomeScreen } from '@/components/welcome-screen';
 import { LandingAuthProvider } from '@/contexts/LandingAuthContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { getDefaultAppHome } from '@/lib/auth/roles';
 
-export function HomePageClient() {
+export function HomePageClient({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { user, userData, loading: authLoading } = useAuth();
   const [mounted, setMounted] = useState(false);
@@ -45,7 +44,7 @@ export function HomePageClient() {
   return (
     <LandingAuthProvider>
       <PublicNav />
-      <WelcomeScreen />
+      {children}
     </LandingAuthProvider>
   );
 }
